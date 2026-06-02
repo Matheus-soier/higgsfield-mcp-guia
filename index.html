@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Higgsfield MCP — Guia: uma empresa inteira dentro de um chat</title>
+  <meta name="description" content="Guia completo do Higgsfield MCP no Claude: crie marca, telas de app, vídeos, anúncios UGC e clipes virais — e preveja a viralização — sem sair de uma única conversa.">
+  <meta name="author" content="@eusoier">
+  <meta property="og:title" content="Higgsfield MCP — uma agência + estúdio + time de marketing dentro do seu chat">
+  <meta property="og:description" content="Marca, app, vídeos, anúncios UGC e Modo de Prever viralização. Tudo no mesmo chat do Claude. Setup em 60 segundos.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #111118;
+      --bg-card-hover: #16161f;
+      --border: #1e1e2e;
+      --border-glow: #00D4AA30;
+      --text: #e4e4e7;
+      --text-muted: #71717a;
+      --text-dim: #52525b;
+      --accent: #00D4AA;
+      --accent-dim: #00D4AA60;
+      --accent-glow: #00D4AA20;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --green: #22c55e;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: radial-gradient(circle, #ffffff06 1px, transparent 1px);
+      background-size: 24px 24px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+      top: -200px;
+      right: -200px;
+      z-index: 0;
+      pointer-events: none;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-40px, 40px); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #0a0a0fdd;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 16px 0;
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links { display: flex; gap: 24px; }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 140px 0 80px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--accent-dim);
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 24px;
+      background: var(--accent-glow);
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    h1 .accent { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .install-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      max-width: 100%;
+    }
+
+    .install-box:hover {
+      border-color: var(--accent-dim);
+      box-shadow: 0 0 40px var(--accent-glow);
+    }
+
+    .install-box .dollar { color: var(--accent); }
+    .install-box .cmd { color: var(--text); overflow-x: auto; }
+    .install-box .copy-btn {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .install-box .copy-btn:hover { opacity: 0.85; }
+
+    section { padding: 80px 0; }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      margin-top: 32px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 40px;
+      max-width: 640px;
+    }
+
+    pre {
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    pre .comment { color: var(--text-dim); }
+    pre .cmd { color: var(--text); }
+    pre .flag { color: var(--cyan); }
+    pre .string { color: var(--accent); }
+    pre .prompt { color: var(--accent); user-select: none; }
+
+    code {
+      font-family: var(--font-mono);
+      background: #1a1a24;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--accent-dim);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px #00D4AA08;
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .squad-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+    }
+
+    .squad-table th {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .squad-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #1a1a24;
+      font-size: 0.9rem;
+    }
+
+    .squad-table tr:hover td { background: var(--bg-card); }
+
+    .squad-name {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .steps { counter-reset: step; margin-top: 32px; }
+
+    .step {
+      counter-increment: step;
+      padding: 28px 28px 28px 80px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      left: 28px;
+      top: 28px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .step-title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .workflow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 24px 0;
+      flex-wrap: wrap;
+    }
+
+    .workflow-node {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #1a1a24;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .workflow-arrow {
+      color: var(--text-dim);
+      font-size: 1.2rem;
+    }
+
+    .alert {
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .alert-info {
+      background: #3b82f610;
+      border: 1px solid #3b82f630;
+      color: var(--blue);
+    }
+
+    .alert-warning {
+      background: #f59e0b10;
+      border: 1px solid #f59e0b30;
+      color: var(--amber);
+    }
+
+    .alert-success {
+      background: #00D4AA10;
+      border: 1px solid #00D4AA30;
+      color: var(--accent);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 60px 0;
+    }
+
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .stat-number { font-size: 2rem; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.78rem; }
+      pre { font-size: 0.74rem; padding: 16px; }
+      .step { padding-left: 70px; }
+      .workflow { gap: 6px; }
+      .workflow-node { font-size: 0.7rem; padding: 6px 12px; }
+      .install-box { font-size: 0.72rem; padding: 14px 16px; gap: 10px; }
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 32px 0;
+    }
+
+    .toc-title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .toc ol { list-style: none; counter-reset: toc; }
+
+    .toc li { counter-increment: toc; margin-bottom: 8px; }
+
+    .toc li::before {
+      content: "0" counter(toc) ".";
+      font-family: var(--font-mono);
+      color: var(--accent-dim);
+      margin-right: 8px;
+      font-size: 0.85rem;
+    }
+
+    .toc a { color: var(--text); font-size: 0.9rem; transition: color 0.2s; }
+    .toc a:hover { color: var(--accent); text-decoration: none; }
+
+    ul.clean { list-style: none; padding: 0; }
+    ul.clean li {
+      padding: 8px 0;
+      border-bottom: 1px solid #1a1a24;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    ul.clean li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 9px;
+    }
+
+    .prompt-box {
+      background: #0d0d14;
+      border: 1px solid var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 12px 0;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .prompt-box::before {
+      content: 'PROMPT';
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      color: var(--accent-dim);
+      margin-bottom: 6px;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #00D4AA12, #a855f710);
+      border: 1px solid var(--accent-dim);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin: 40px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-brand">HIGGSFIELD MCP</a>
+      <div class="nav-links">
+        <a href="#setup">Setup</a>
+        <a href="#cria">O que cria</a>
+        <a href="#prever">Modo Prever</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#negocio">Negócio</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Guia gratuito — Higgsfield MCP × Claude</div>
+      <h1>Uma empresa inteira <span class="accent">dentro de um chat</span></h1>
+      <p class="hero-sub">
+        Crie a marca, telas de app, vídeos de marketing, anúncios UGC e clipes virais —
+        e ainda preveja se vai viralizar — sem pular de ferramenta em ferramenta.
+        Tudo na mesma conversa do Claude, usando os modelos do Higgsfield automaticamente.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Modelos IA</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Único chat</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">60s</div>
+          <div class="stat-label">Setup</div>
+        </div>
+      </div>
+      <div class="install-box" onclick="copyInstall(this)">
+        <span class="dollar">$</span>
+        <span class="cmd">claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp</span>
+        <button class="copy-btn">Copiar</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="toc-title">Índice</div>
+      <ol>
+        <li><a href="#oque">O que é o Higgsfield MCP</a></li>
+        <li><a href="#setup">Setup em 60 segundos</a></li>
+        <li><a href="#cria">O que dá pra criar</a></li>
+        <li><a href="#modelos">Os 30+ modelos disponíveis</a></li>
+        <li><a href="#prever">Modo de Prever viralização</a></li>
+        <li><a href="#workflow">Do zero à empresa — passo a passo</a></li>
+        <li><a href="#prompts">Prompts prontos pra copiar</a></li>
+        <li><a href="#negocio">Como usar no seu negócio</a></li>
+        <li><a href="#custos">Créditos e bom senso</a></li>
+      </ol>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- O QUE É -->
+    <section id="oque">
+      <h2>O que é o Higgsfield MCP</h2>
+      <p class="section-sub">
+        MCP (Model Context Protocol) é o "padrão de tomada" que conecta ferramentas externas a um agente de IA.
+        O Higgsfield MCP pluga o estúdio de geração de imagem e vídeo do Higgsfield direto no Claude.
+      </p>
+      <p style="color: var(--text-muted); margin-bottom: 16px;">
+        Na prática: você conversa com o Claude normalmente e, quando pede uma imagem, vídeo ou anúncio,
+        ele aciona os modelos do Higgsfield por baixo dos panos e devolve o resultado na mesma conversa.
+        Não há API key pra gerenciar — a autenticação é feita uma vez pela sua conta Higgsfield.
+      </p>
+      <div class="alert alert-success">
+        É tipo ter uma <strong>agência + estúdio de produção + time de marketing</strong> dentro do seu chat.
+        Funciona em Claude (web), Claude Cowork e Claude Code.
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <h2>Setup em 60 segundos</h2>
+      <p class="section-sub">Dois caminhos. Escolha conforme você usa o Claude.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-title">Caminho A — Claude web / desktop (Connector)</div>
+          <div class="step-desc">
+            Abra o Claude → <strong>Configurações → Conectores</strong> →
+            <strong>Adicionar conector personalizado</strong>. Nome: <code>Higgsfield</code>.
+            Cole a URL abaixo e clique em conectar. O Claude redireciona pro login do Higgsfield;
+            aprove o acesso e pronto — fica conectado (setup único).
+          </div>
+          <pre><span class="cmd">https://mcp.higgsfield.ai/mcp</span></pre>
+        </div>
+
+        <div class="step">
+          <div class="step-title">Caminho B — Claude Code (terminal)</div>
+          <div class="step-desc">
+            Rode um comando. Na primeira chamada, o Claude Code abre o navegador pra você fazer
+            login no Higgsfield (OAuth). Volte ao terminal e valide.
+          </div>
+          <pre><span class="prompt">$ </span><span class="cmd">claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp</span>
+
+<span class="comment"># validar a conexão</span>
+<span class="prompt">$ </span><span class="cmd">claude mcp list</span>
+<span class="comment"># ou dentro do Claude:</span>
+<span class="prompt">/</span><span class="cmd">mcp</span></pre>
+        </div>
+
+        <div class="step">
+          <div class="step-title">Confirme que funcionou</div>
+          <div class="step-desc">
+            No chat, peça ao Claude pra checar seu saldo de créditos do Higgsfield.
+            Se ele responder com créditos e plano, a conexão está viva.
+          </div>
+          <div class="prompt-box">Mostra meu saldo de créditos e plano do Higgsfield.</div>
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Pré-requisitos:</strong> conta no Higgsfield (com créditos/assinatura) e Claude.
+        Sem chaves de API — a ligação é via login da sua conta.
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- O QUE CRIA -->
+    <section id="cria">
+      <h2>O que dá pra criar</h2>
+      <p class="section-sub">Cada peça da sua empresa, gerada por pedido em linguagem natural.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Identidade visual da marca</div>
+          <div class="card-desc">Logos, paleta, conceitos visuais, mockups e direção de arte com modelos de texto-rendering como Nano Banana Pro e GPT Image.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <div class="card-title">Telas de app / produto</div>
+          <div class="card-desc">Mockups de interface, telas-conceito e cenas de produto em alta resolução (até 4K) pra apresentar ou validar.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <div class="card-title">Vídeos de marketing</div>
+          <div class="card-desc">Clipes cinematográficos com Veo 3.1, Kling 3.0, Cinema Studio — com áudio sincronizado e controle de gênero.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🗣️</div>
+          <div class="card-title">Anúncios UGC</div>
+          <div class="card-desc">Avatares realistas falando do seu produto (Soul 2.0 + Marketing Studio), prontos pra TikTok e Reels.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Clipes virais</div>
+          <div class="card-desc">Presets de imagem-para-vídeo testados pra formato viral — você dá uma imagem, ele anima.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔮</div>
+          <div class="card-title">Previsão de viralização</div>
+          <div class="card-desc">O Modo de Prever analisa o vídeo e devolve força do hook, risco de retenção e potencial viral.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- MODELOS -->
+    <section id="modelos">
+      <h2>Os 30+ modelos disponíveis</h2>
+      <p class="section-sub">
+        Você não precisa decorar nada — o Claude escolhe o modelo certo pelo seu pedido.
+        Mas vale saber os principais por tipo de trabalho.
+      </p>
+
+      <table class="squad-table">
+        <thead>
+          <tr><th>Quero...</th><th>Modelo recomendado</th><th>Por quê</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Logo / texto / diagrama</td><td><span class="squad-name">Nano Banana Pro</span></td><td>Melhor renderização de texto e qualidade</td></tr>
+          <tr><td>Avatar / UGC / fashion</td><td><span class="squad-name">Soul 2.0</span></td><td>Pessoas realistas, editorial</td></tr>
+          <tr><td>Imagem 4K editável</td><td><span class="squad-name">Seedream 4.5</span></td><td>4K, controle preciso, transformações</td></tr>
+          <tr><td>Anúncio de produto (imagem)</td><td><span class="squad-name">Marketing Studio Image</span></td><td>Ad de produto em um clique</td></tr>
+          <tr><td>Anúncio de produto (vídeo)</td><td><span class="squad-name">Marketing Studio</span></td><td>UGC pronto pra TikTok/Reels</td></tr>
+          <tr><td>Vídeo cinematográfico top</td><td><span class="squad-name">Veo 3.1 / Kling 3.0</span></td><td>Ultra-realista, áudio sincronizado</td></tr>
+          <tr><td>Vídeo de produto com referência</td><td><span class="squad-name">Seedance 2.0</span></td><td>Identidade consistente, multi-SKU</td></tr>
+          <tr><td>Still de cinema / concept</td><td><span class="squad-name">Cinema Studio 2.5</span></td><td>Dramático, até 4K</td></tr>
+          <tr><td>Não sei qual usar</td><td><span class="squad-name">Auto</span></td><td>Escolhe sozinho pela intenção do prompt</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-info">
+        Inclui modelos de Google, OpenAI, Bytedance, Kling, Black Forest Labs, xAI e os próprios da Higgsfield (Soul, Cinema Studio, Marketing Studio). Peça <em>"liste os modelos de vídeo disponíveis"</em> a qualquer momento.
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- MODO PREVER -->
+    <section id="prever">
+      <h2>Modo de Prever viralização</h2>
+      <p class="section-sub">
+        O diferencial: antes de postar, descubra se o vídeo tem chance. O Claude roda o
+        <em>virality predictor</em> do Higgsfield e devolve um diagnóstico.
+      </p>
+
+      <div class="card-grid">
+        <div class="card" style="border-color: var(--accent-dim);">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Força do hook</div>
+          <div class="card-desc">Quão forte são os primeiros segundos pra prender atenção.</div>
+        </div>
+        <div class="card" style="border-color: var(--amber);">
+          <div class="card-icon">📉</div>
+          <div class="card-title">Risco de retenção</div>
+          <div class="card-desc">Onde o público tende a abandonar o vídeo.</div>
+        </div>
+        <div class="card" style="border-color: var(--purple);">
+          <div class="card-icon">🚀</div>
+          <div class="card-title">Potencial viral</div>
+          <div class="card-desc">Probabilidade geral de performar e engajar.</div>
+        </div>
+      </div>
+
+      <h3>Como rodar</h3>
+      <div class="prompt-box">Analisa esse vídeo no Modo de Prever do Higgsfield: me diz a força do hook, o risco de retenção e o potencial viral. [anexe ou aponte o vídeo]</div>
+      <p style="color: var(--text-muted);">
+        Se o vídeo for um arquivo seu, o Claude faz o upload antes de analisar. Use o resultado pra
+        <strong>refazer o hook</strong>, cortar a parte fraca e só então publicar.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WORKFLOW -->
+    <section id="workflow">
+      <h2>Do zero à empresa — passo a passo</h2>
+      <p class="section-sub">Um fluxo completo, tudo numa conversa só.</p>
+
+      <div class="workflow">
+        <div class="workflow-node">Marca</div>
+        <div class="workflow-arrow">&rarr;</div>
+        <div class="workflow-node">App</div>
+        <div class="workflow-arrow">&rarr;</div>
+        <div class="workflow-node">Vídeo</div>
+        <div class="workflow-arrow">&rarr;</div>
+        <div class="workflow-node">Anúncio UGC</div>
+        <div class="workflow-arrow">&rarr;</div>
+        <div class="workflow-node">Prever</div>
+        <div class="workflow-arrow">&rarr;</div>
+        <div class="workflow-node">Publicar</div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-title">Defina a marca</div>
+          <div class="step-desc">Peça nome, conceito visual e logo. O Claude gera variações de identidade pra você escolher.</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Gere as telas do produto</div>
+          <div class="step-desc">Descreva o app/produto e peça mockups de tela em 9:16 ou 16:9, na paleta da marca.</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Produza o vídeo de marketing</div>
+          <div class="step-desc">Transforme uma imagem-chave em vídeo cinematográfico com áudio, ou peça um clipe do zero.</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Crie os anúncios UGC</div>
+          <div class="step-desc">Avatar realista apresentando o produto, em formato vertical pronto pra TikTok/Reels.</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Preveja antes de postar</div>
+          <div class="step-desc">Rode o Modo de Prever, ajuste o hook fraco e regere só o trecho que precisa.</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Finalize</div>
+          <div class="step-desc">Peça reframe pra outros formatos e upscale do vídeo final antes de publicar.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PROMPTS -->
+    <section id="prompts">
+      <h2>Prompts prontos pra copiar</h2>
+      <p class="section-sub">Cole no chat, ajuste os detalhes entre colchetes.</p>
+
+      <h3>Marca</h3>
+      <div class="prompt-box">Crie 4 conceitos de logo pra uma marca de [nicho] chamada [nome], estilo [minimalista/retrô/futurista], fundo transparente, com o nome legível. Use o melhor modelo de texto.</div>
+
+      <h3>Telas de app</h3>
+      <div class="prompt-box">Gere 3 telas-mockup de um app de [função], em 9:16, paleta [cores], visual clean tipo iOS. Mostra a tela inicial, uma de detalhe e o checkout.</div>
+
+      <h3>Vídeo de marketing</h3>
+      <div class="prompt-box">Transforme essa imagem em um vídeo de 8s, movimento de câmera cinematográfico, com áudio ambiente, formato 9:16 pra Reels. [anexe a imagem]</div>
+
+      <h3>Anúncio UGC</h3>
+      <div class="prompt-box">Crie um anúncio UGC vertical (9:16) de um avatar realista segurando [produto] e falando com entusiasmo sobre [benefício]. Estilo TikTok, 10s.</div>
+
+      <h3>Prever + otimizar</h3>
+      <div class="prompt-box">Roda o Modo de Prever nesse vídeo. Se o hook for fraco, me sugere um novo começo e regera só os primeiros 3 segundos.</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- NEGOCIO -->
+    <section id="negocio">
+      <h2>Como usar no seu negócio</h2>
+      <p class="section-sub">Onde isso vira dinheiro e tempo economizado.</p>
+
+      <ul class="clean">
+        <li><strong>Lançamentos:</strong> marca + criativos + vídeos de uma campanha inteira em uma tarde, sem briefar 3 fornecedores.</li>
+        <li><strong>Produção de conteúdo:</strong> bateladas de clipes verticais por semana, com previsão de viral antes de postar.</li>
+        <li><strong>E-commerce:</strong> anúncios de produto e UGC por SKU, mantendo identidade consistente entre vídeos.</li>
+        <li><strong>Agência:</strong> entregue identidade + criativos + vídeo pra cliente sem montar um estúdio.</li>
+        <li><strong>Validação:</strong> teste 5 hooks diferentes, preveja todos e só produza o vencedor.</li>
+      </ul>
+
+      <div class="cta">
+        <h3 style="margin-top: 0;">A regra de ouro</h3>
+        <p style="color: var(--text-muted); margin: 0;">
+          Trabalhe sempre dentro da mesma conversa. O contexto da marca (cores, tom, produto)
+          fica vivo no chat e cada geração herda ele — é isso que faz parecer um time inteiro.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CUSTOS -->
+    <section id="custos">
+      <h2>Créditos e bom senso</h2>
+      <p class="section-sub">Geração consome créditos da sua conta Higgsfield. Como gastar bem.</p>
+
+      <ul class="clean">
+        <li>Gere <strong>imagem primeiro</strong>, aprove, e só então anime em vídeo — vídeo custa mais.</li>
+        <li>Use modelos <em>fast/lite</em> (Veo 3.1 Lite, minimax-fast) pra rascunhos e os <em>pro/ultra</em> só no final.</li>
+        <li>Rode o Modo de Prever <strong>antes</strong> do upscale — não gaste resolução em vídeo que não vai performar.</li>
+        <li>Peça pro Claude checar seu saldo quando quiser: <em>"quanto de crédito eu tenho?"</em></li>
+        <li>Comece em resolução menor (720p / 1k) e suba só o aprovado.</li>
+      </ul>
+
+      <div class="alert alert-warning">
+        Custo varia por modelo, resolução e duração. Em dúvida, peça ao Claude uma estimativa antes de gerar em lote.
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 8px;">
+        <a href="https://higgsfield.ai/mcp" target="_blank">Higgsfield MCP</a> &middot;
+        <a href="https://higgsfield.ai" target="_blank">higgsfield.ai</a> &middot;
+        Claude × Higgsfield
+      </p>
+      <p>Guia por <a href="https://github.com/Matheus-soier" target="_blank">@eusoier</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function copyInstall(el) {
+      navigator.clipboard.writeText('claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp');
+      const btn = el.querySelector('.copy-btn');
+      btn.textContent = 'Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 2000);
+    }
+  </script>
+</body>
+</html>
